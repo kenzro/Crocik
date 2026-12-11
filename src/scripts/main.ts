@@ -120,13 +120,13 @@ updateNavbarState();
 
 // Active navigation link sync on scroll (homepage only)
 const trackedTargets = document.querySelectorAll<HTMLElement>(
-  '#home, #tentang-kami, #kegiatan-crocki, #kreativitas, #kertas-kreatif, #mural, #bermain-di-alam, #bermain-sama-hewan, #rekam-jejak, #komunitas'
+  '#home, #tentang-kami, #kegiatan-crocki, #kreativitas, #ketangkasan, #mural, #bermain-di-alam, #bermain-sama-hewan, #rekam-jejak, #komunitas'
 );
 
 const ACTIVITY_IDS = new Set([
   'kegiatan-crocki',
   'kreativitas',
-  'kertas-kreatif',
+  'ketangkasan',
   'mural',
   'bermain-di-alam',
   'bermain-sama-hewan',
