@@ -1,3 +1,11 @@
+const RAW_BASE = import.meta.env.BASE_URL || '/';
+export const BASE_PATH = RAW_BASE.endsWith('/') ? RAW_BASE : `${RAW_BASE}/`;
+
+export function withBase(path: string): string {
+  const clean = path.replace(/^\/+/, '');
+  return `${BASE_PATH}${clean}`;
+}
+
 export interface NavItem {
   num: string;
   label: string;
@@ -41,42 +49,42 @@ export const NAV_ITEMS: NavItem[] = [
   {
     num: '01',
     label: 'Home',
-    href: '/#home',
+    href: withBase('#home'),
     description: 'Pintu masuk dunia Crocki',
     icon: 'home',
   },
   {
     num: '02',
     label: 'Explore Crocki',
-    href: '/#tentang-kami',
+    href: withBase('#tentang-kami'),
     description: 'Sejarah, karakter, dan cerita Crocki',
     icon: 'compass',
   },
   {
     num: '03',
     label: 'Activities',
-    href: '/#kegiatan-crocki',
+    href: withBase('#kegiatan-crocki'),
     description: 'Dokumentasi 6 program kegiatan anak',
     icon: 'palette',
   },
   {
     num: '04',
     label: 'Crocki Experience',
-    href: '/#rekam-jejak',
+    href: withBase('#rekam-jejak'),
     description: 'Rekam jejak kerja sama & instansi',
     icon: 'award',
   },
   {
     num: '05',
     label: 'Crocki Community',
-    href: '/#komunitas',
+    href: withBase('#komunitas'),
     description: 'Sekolah, guru, dan orang tua',
     icon: 'users',
   },
   {
     num: '06',
     label: 'Crocki Store',
-    href: '/store',
+    href: withBase('store'),
     description: 'Produk & perlengkapan edukasi (Coming Soon)',
     icon: 'shopping-bag',
   },
@@ -91,7 +99,7 @@ export const RIVER_STOPS: RiverStop[] = [
     description:
       'CROCKI INDONESIA berdiri di Bandung, Jawa Barat pada 3 Oktober 2020, didirikan oleh Agung Nugroho, S.Sn. dan Banny Agam Mulyono, S.Sn. Berawal dari masa awal pandemi Covid-19 untuk memicu kreativitas anak saat pembelajaran daring (online), Crocki Indonesia menghadirkan kertas lipat berkonsep dan bertema sesuai kurikulum sekolah yang dilengkapi dengan tutorial di YouTube.',
     desktopImageSide: 'right',
-    image: '/assets/images/tentang-crocki.webp',
+    image: withBase('assets/images/tentang-crocki.webp'),
     imageAlt: 'Awal berdiri Crocki Indonesia di Bandung dengan media kertas lipat dan tutorial kreatif',
     accentColor: 'earthy',
     meta: ['Bandung, Jawa Barat', 'Berdiri 3 Oktober 2020', 'Tutorial YouTube'],
@@ -104,7 +112,7 @@ export const RIVER_STOPS: RiverStop[] = [
     description:
       'Aktivitas fisik dan permainan luar ruang (outbound/ketangkasan) yang seru untuk melatih keberanian, kerja sama tim, keseimbangan, dan semangat berpetualang anak.',
     desktopImageSide: 'left',
-    image: '/assets/images/kegiatan-ketangkasan.webp',
+    image: withBase('assets/images/kegiatan-ketangkasan.webp'),
     imageAlt: 'Kegiatan Ketangkasan dan permainan outbound anak di alam terbuka',
     accentColor: 'amber',
     meta: ['Permainan Luar Ruang', 'Kerja Sama Tim', 'Keseimbangan'],
@@ -117,7 +125,7 @@ export const RIVER_STOPS: RiverStop[] = [
     description:
       'Sesi eksplorasi seni dan kerajinan tangan interaktif yang mendorong anak-anak untuk berani berekspresi, berkarya, dan menciptakan ide-ide baru secara menyenangkan.',
     desktopImageSide: 'right',
-    image: '/assets/images/kegiatan-kreativitas.webp',
+    image: withBase('assets/images/kegiatan-kreativitas.webp'),
     imageAlt: 'Anak-anak bereksplorasi seni lukis dan kerajinan tangan bersama Crocki Indonesia',
     accentColor: 'golden',
     meta: ['Eksplorasi Seni', 'Kerajinan Tangan', 'Ekspresi Bebas'],
@@ -130,7 +138,7 @@ export const RIVER_STOPS: RiverStop[] = [
     description:
       'Program unggulan berupa media kertas lipat berkonsep dan bertema sesuai kurikulum sekolah untuk melatih motorik halus serta daya imajinasi anak, lengkap dengan panduan video tutorial.',
     desktopImageSide: 'left',
-    image: '/assets/images/kegiatan-kertas-kreatif.webp',
+    image: withBase('assets/images/kegiatan-kertas-kreatif.webp'),
     imageAlt: 'Kegiatan Kertas Kreatif anak melipat pola bertema safari bersama guru',
     accentColor: 'jungle',
     meta: ['Sesuai Kurikulum Sekolah', 'Motorik Halus', 'Video Tutorial'],
@@ -143,7 +151,7 @@ export const RIVER_STOPS: RiverStop[] = [
     description:
       'Kegiatan melukis bersama di media dinding/ruang besar untuk memperindah lingkungan sekolah sekaligus melatih kolaborasi visual dan ekspresi seni anak secara bebas.',
     desktopImageSide: 'right',
-    image: '/assets/images/kegiatan-mural.webp',
+    image: withBase('assets/images/kegiatan-mural.webp'),
     imageAlt: 'Anak-anak melukis bersama secara kolaboratif dalam kegiatan seni Crocki Indonesia',
     accentColor: 'crimson',
     meta: ['Melukis Dinding Sekolah', 'Kolaborasi Visual', 'Seni Ruang Besar'],
@@ -156,7 +164,7 @@ export const RIVER_STOPS: RiverStop[] = [
     description:
       'Petualangan seru di alam terbuka seperti berkemah di hutan pinus, mengenal lingkungan sekitar, serta membangun kemandirian dan kebersamaan anak-anak di luar ruang kelas.',
     desktopImageSide: 'left',
-    image: '/assets/images/kegiatan-bermain-di-alam.webp',
+    image: withBase('assets/images/kegiatan-bermain-di-alam.webp'),
     imageAlt: 'Anak-anak berkumpul di sekitar tenda perkemahan dalam kegiatan Bermain di Alam bersama Crocki Indonesia',
     accentColor: 'jungle',
     meta: ['Petualangan Alam Terbuka', 'Perkemahan Anak', 'Kemandirian'],
@@ -169,7 +177,7 @@ export const RIVER_STOPS: RiverStop[] = [
     description:
       'Sesi interaksi edukatif secara langsung dan aman bersama satwa ramah anak untuk menumbuhkan rasa berani, empati, serta kecintaan anak terhadap makhluk hidup sejak dini.',
     desktopImageSide: 'right',
-    image: '/assets/images/kegiatan-bermain-hewan.webp',
+    image: withBase('assets/images/kegiatan-bermain-hewan.webp'),
     imageAlt: 'Anak tersenyum ceria berinteraksi langsung dengan satwa ramah anak dalam kegiatan Bermain Sama Hewan Crocki Indonesia',
     accentColor: 'golden',
     meta: ['Interaksi Satwa Aman', 'Melatih Keberanian', 'Cinta Satwa'],

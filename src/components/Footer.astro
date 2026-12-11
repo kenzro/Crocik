@@ -1,5 +1,5 @@
 ---
-import { BRAND, NAV_ITEMS } from '../data/crockiData';
+import { BRAND, NAV_ITEMS, withBase } from '../data/crockiData';
 ---
 
 <footer id="kontak-footer" class="bg-forest-green text-cream-bg pt-16 pb-10">
@@ -7,7 +7,7 @@ import { BRAND, NAV_ITEMS } from '../data/crockiData';
     <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/15">
       <!-- Brand Summary -->
       <div class="md:col-span-5">
-        <a href="/#home" class="inline-flex items-center gap-2.5">
+        <a href={withBase('#home')} class="inline-flex items-center gap-2.5">
           <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-jungle-green text-white">
             <i data-lucide="leaf" class="w-5 h-5" aria-hidden="true"></i>
           </span>

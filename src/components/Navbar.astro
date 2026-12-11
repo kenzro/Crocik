@@ -1,8 +1,9 @@
 ---
-import { NAV_ITEMS } from '../data/crockiData';
+import { NAV_ITEMS, withBase } from '../data/crockiData';
 
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
-const isStorePage = currentPath === '/store';
+const storeHref = withBase('store');
+const isStorePage = currentPath.endsWith('/store');
 ---
 
 <header class="fixed top-3 md:top-4 inset-x-0 z-50 px-3 sm:px-5 pointer-events-none">
@@ -13,12 +14,12 @@ const isStorePage = currentPath === '/store';
   >
     <!-- Brand Logo (Left: Crocki wordmark only, no INDONESIA) -->
     <a
-      href="/#home"
+      href={withBase('#home')}
       class="flex items-center shrink-0 pr-1.5"
       aria-label="Beranda Crocki Indonesia"
     >
       <img
-        src="/assets/images/logo-crocki.webp"
+        src={withBase('assets/images/logo-crocki.webp')}
         alt="Crocki"
         width="500"
         height="250"
@@ -32,7 +33,7 @@ const isStorePage = currentPath === '/store';
     <ul class="hidden lg:flex items-center justify-center gap-1 xl:gap-1.5 min-w-0">
       {
         NAV_ITEMS.map((item, idx) => {
-          const isInitialActive = isStorePage ? item.href === '/store' : idx === 0;
+          const isInitialActive = isStorePage ? item.href === storeHref : idx === 0;
           return (
             <li>
               <a
@@ -81,7 +82,7 @@ const isStorePage = currentPath === '/store';
     <div class="flex items-center justify-between pb-3 mb-2 border-b border-safari-khaki/25">
       <div class="flex items-center gap-2.5">
         <img
-          src="/assets/images/logo-crocki.webp"
+          src={withBase('assets/images/logo-crocki.webp')}
           alt="Crocki"
           width="500"
           height="250"

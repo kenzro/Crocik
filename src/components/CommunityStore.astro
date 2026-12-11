@@ -1,5 +1,5 @@
 ---
-import { BRAND } from '../data/crockiData';
+import { BRAND, withBase } from '../data/crockiData';
 ---
 
 <section
@@ -71,7 +71,7 @@ import { BRAND } from '../data/crockiData';
             <span>Segera hadir untuk sekolah &amp; keluarga</span>
           </div>
           <a
-            href="/store"
+            href={withBase('store')}
             class="inline-flex items-center gap-1.5 font-heading font-semibold text-sm text-forest-green hover:text-jungle-green transition-colors"
           >
             <span>Lihat Halaman Store</span>

@@ -1,5 +1,5 @@
 ---
-import { BRAND } from '../data/crockiData';
+import { BRAND, withBase } from '../data/crockiData';
 ---
 
 <section
@@ -11,13 +11,13 @@ import { BRAND } from '../data/crockiData';
   <picture class="absolute inset-0 w-full h-full pointer-events-none select-none z-0">
     <source
       media="(max-width: 767px)"
-      srcset="/assets/images/hero-bg-mobile.webp"
+      srcset={withBase('assets/images/hero-bg-mobile.webp')}
       type="image/webp"
       width="800"
       height="1200"
     />
     <img
-      src="/assets/images/hero-bg-desktop.webp"
+      src={withBase('assets/images/hero-bg-desktop.webp')}
       alt="Pemandangan perkemahan Crocki Indonesia bersama karakter penjelajah safari Jerapah, Singa, Kuda Nil, Buaya Crocki, dan Zebra"
       width="1920"
       height="1080"
@@ -35,7 +35,7 @@ import { BRAND } from '../data/crockiData';
     <!-- Main Logo CROCKI INDONESIA -->
     <h1 class="flex flex-col items-center">
       <img
-        src="/assets/images/logo-crocki.webp"
+        src={withBase('assets/images/logo-crocki.webp')}
         alt="CROCKI INDONESIA"
         width="500"
         height="250"

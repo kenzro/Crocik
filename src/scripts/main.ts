@@ -138,9 +138,10 @@ if ('IntersectionObserver' in window && trackedTargets.length > 0) {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         const id = entry.target.getAttribute('id') || '';
-        const mappedHref = ACTIVITY_IDS.has(id) ? '/#kegiatan-crocki' : `/#${id}`;
+        const mappedHash = ACTIVITY_IDS.has(id) ? '#kegiatan-crocki' : `#${id}`;
         desktopNavLinks.forEach((link) => {
-          link.classList.toggle('is-active', link.getAttribute('href') === mappedHref);
+          const href = link.getAttribute('href') || '';
+          link.classList.toggle('is-active', href.endsWith(mappedHash));
         });
       });
     },

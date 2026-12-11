@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import 'glightbox/dist/css/glightbox.min.css';
+import { withBase } from '../data/crockiData';
 
 interface Props {
   title?: string;
@@ -31,7 +32,7 @@ const {
     />
 
     <!-- Preload Hero Logo for high LCP priority -->
-    <link rel="preload" as="image" href="/assets/images/logo-crocki.webp" type="image/webp" />
+    <link rel="preload" as="image" href={withBase('assets/images/logo-crocki.webp')} type="image/webp" />
   </head>
   <body class="bg-cream-bg text-text-dark font-body antialiased">
     <a
