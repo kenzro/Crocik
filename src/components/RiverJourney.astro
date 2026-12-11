@@ -1,0 +1,168 @@
+---
+import { RIVER_STOPS } from '../data/crockiData';
+---
+
+<section
+  id="river-journey"
+  class="relative bg-cream-bg pt-16 pb-24 md:pt-24 md:pb-32"
+  aria-label="Tentang Kami dan Empat Kegiatan Utama Crocki Indonesia"
+>
+  <!-- Top Organic Riverbank Wave Divider -->
+  <div
+    class="absolute -top-6 sm:-top-10 inset-x-0 h-8 sm:h-12 overflow-hidden pointer-events-none z-10"
+    aria-hidden="true"
+  >
+    <svg viewBox="0 0 1440 72" fill="none" preserveAspectRatio="none" class="w-full h-full">
+      <path
+        d="M0 36C240 72 480 8 720 34C960 60 1200 10 1440 36V72H0V36Z"
+        style="fill: var(--color-cream-bg)"
+      ></path>
+    </svg>
+  </div>
+
+  <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+    <!-- Section Intro (Left-aligned on desktop for balanced hierarchy) -->
+    <div class="max-w-2xl mb-14 md:mb-20" data-gsap-reveal>
+      <h2 class="font-heading font-bold text-3xl sm:text-4xl lg:text-[2.75rem] text-forest-green leading-tight">
+        Mengenal Crocki dan 4 Kegiatan Utama
+      </h2>
+      <p class="mt-3.5 max-w-[60ch] text-base sm:text-lg text-text-muted leading-relaxed">
+        Ikuti aliran sungai petualangan dari sejarah awal kami di Bandung hingga empat program kreatif yang
+        mendampingi tumbuh kembang anak Indonesia.
+      </p>
+    </div>
+
+    <!-- River Flow Container -->
+    <div class="relative">
+      <!-- Desktop Animated SVG River Spine (left-1/2, GSAP ScrollTrigger scrub) -->
+      <div class="river-spine-desktop hidden lg:block" aria-hidden="true">
+        <svg
+          id="river-svg"
+          viewBox="0 0 84 1800"
+          fill="none"
+          preserveAspectRatio="none"
+          class="w-full h-full"
+        >
+          <path
+            d="M42 0 C68 180, 16 340, 42 520 C68 700, 16 880, 42 1060 C68 1240, 16 1420, 42 1600 C56 1700, 42 1760, 42 1800"
+            style="stroke: var(--color-river-blue)"
+            stroke-opacity="0.2"
+            stroke-width="22"
+            stroke-linecap="round"
+          ></path>
+          <path
+            id="river-flow-path"
+            d="M42 0 C68 180, 16 340, 42 520 C68 700, 16 880, 42 1060 C68 1240, 16 1420, 42 1600 C56 1700, 42 1760, 42 1800"
+            style="stroke: var(--color-river-blue)"
+            stroke-width="18"
+            stroke-linecap="round"
+          ></path>
+          <path
+            id="river-sparkle-path"
+            d="M42 0 C68 180, 16 340, 42 520 C68 700, 16 880, 42 1060 C68 1240, 16 1420, 42 1600 C56 1700, 42 1760, 42 1800"
+            style="stroke: var(--color-paper)"
+            stroke-opacity="0.72"
+            stroke-width="3"
+            stroke-dasharray="14 20"
+            stroke-linecap="round"
+          ></path>
+        </svg>
+      </div>
+
+      <!-- Mobile Thin Vertical River Track (left-4) -->
+      <div class="river-spine-mobile lg:hidden" aria-hidden="true"></div>
+
+      <!-- 5 River Stops (Pos 0 to Pos 4) -->
+      <div class="space-y-12 md:space-y-16 lg:space-y-24">
+        {
+          RIVER_STOPS.map((stop, index) => {
+            const isImageRightDesktop = stop.desktopImageSide === 'right';
+            return (
+              <article
+                id={stop.id}
+                class="relative grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-6 lg:gap-20 pl-10 sm:pl-12 lg:pl-0 scroll-mt-24"
+                data-gsap-stop
+              >
+                {/* Mobile Left River Milestone Node */}
+                <div
+                  class="lg:hidden absolute left-[5px] top-6 z-10 flex items-center justify-center w-8 h-8 rounded-full river-node font-heading font-bold text-xs"
+                  aria-hidden="true"
+                >
+                  {index}
+                </div>
+
+                {/* Desktop Center River Stepping-Stone Milestone Node */}
+                <div
+                  class="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex-col items-center justify-center w-14 h-14 rounded-full river-node font-heading font-bold text-base"
+                  aria-hidden="true"
+                >
+                  <span>{index}</span>
+                </div>
+
+                {/* IMAGE BLOCK: Always FIRST (order-1) on Mobile; Alternating Left/Right on Desktop */}
+                <div
+                  class:list={[
+                    'order-1 min-w-0',
+                    isImageRightDesktop ? 'lg:order-2' : 'lg:order-1',
+                  ]}
+                >
+                  <a
+                    href={stop.image}
+                    class="glightbox-gallery block safari-photo-frame rounded-3xl group relative"
+                    data-glightbox={`title: ${stop.title}; description: ${stop.description}`}
+                    aria-label={`Perbesar gambar dokumentasi ${stop.title}`}
+                  >
+                    <img
+                      src={stop.image}
+                      alt={stop.imageAlt}
+                      width="800"
+                      height="533"
+                      loading="lazy"
+                      decoding="async"
+                      class="w-full aspect-[3/2] object-cover block"
+                    />
+                    <span
+                      class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-cream-bg/95 px-3 py-1.5 text-xs font-semibold text-forest-green shadow-md"
+                    >
+                      <i data-lucide="zoom-in" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      <span>Lihat Detail</span>
+                    </span>
+                  </a>
+                </div>
+
+                {/* TEXT BLOCK: Always SECOND (order-2) on Mobile; Alternating Left/Right on Desktop */}
+                <div
+                  class:list={[
+                    'order-2 min-w-0',
+                    isImageRightDesktop ? 'lg:order-1' : 'lg:order-2',
+                  ]}
+                >
+                  <div class="safari-card rounded-3xl p-6 sm:p-8">
+                    <h3 class="font-heading font-bold text-2xl sm:text-[1.75rem] text-earthy-brown leading-snug">
+                      {stop.title}
+                    </h3>
+
+                    <p class="mt-3.5 max-w-[60ch] text-base text-text-dark leading-relaxed">
+                      {stop.description}
+                    </p>
+
+                    {stop.meta && stop.meta.length > 0 && (
+                      <ul class="mt-5 flex flex-wrap gap-2" aria-label="Poin utama kegiatan">
+                        {stop.meta.map((tag) => (
+                          <li class="inline-flex items-center gap-1.5 rounded-full bg-cream-bg border border-safari-khaki/35 px-3 py-1 text-xs font-semibold text-forest-green">
+                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-jungle-green" aria-hidden="true"></i>
+                            <span>{tag}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </div>
+</section>

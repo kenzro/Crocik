@@ -1,0 +1,50 @@
+---
+import '../styles/global.css';
+import 'glightbox/dist/css/glightbox.min.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'CROCKI INDONESIA: Edukasi Kreativitas Anak',
+  description = 'Bermain, belajar, berekspresi dan berpetualang. Program Kertas Kreatif, Kreativitas, Ketangkasan, dan Mural edukatif untuk anak Indonesia sejak 2020 di Bandung.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#659E1D" />
+    <title>{title}</title>
+
+    <!-- Preconnect Google Fonts (Fredoka, Nunito, Caveat) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Preload Hero Logo for high LCP priority -->
+    <link rel="preload" as="image" href="/assets/images/logo-crocki.webp" type="image/webp" />
+  </head>
+  <body class="bg-cream-bg text-text-dark font-body antialiased">
+    <a
+      href="#tentang-kami"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-forest-green focus:text-white focus:font-semibold"
+    >
+      Lewati ke konten utama
+    </a>
+
+    <slot />
+
+    <script>
+      import '../scripts/main.ts';
+    </script>
+  </body>
+</html>

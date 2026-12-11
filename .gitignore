@@ -1,0 +1,23 @@
+# Environment variables (jangan pernah di-push ke Git)
+.env
+.env.*
+!.env.example
+
+# Build & Astro generated files
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.swp
+

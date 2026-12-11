@@ -1,0 +1,228 @@
+export interface NavItem {
+  num: string;
+  label: string;
+  href: string;
+  description: string;
+  icon: string;
+}
+
+export interface RiverStop {
+  id: string;
+  posLabel: string;
+  badge: string;
+  title: string;
+  description: string;
+  desktopImageSide: 'left' | 'right';
+  image: string;
+  imageAlt: string;
+  accentColor: 'earthy' | 'jungle' | 'golden' | 'amber' | 'crimson';
+  meta?: string[];
+}
+
+export interface PartnerHighlight {
+  name: string;
+  scale: string;
+  scopeType: 'nasional' | 'provinsi' | 'kabupaten';
+  details?: string;
+  areas?: string[];
+}
+
+export const BRAND = {
+  name: 'CROCKI INDONESIA',
+  subBrand: 'Edukasi Kreativitas Anak',
+  slogan: 'Bermain, belajar, berekspresi dan berpetualang.',
+  foundedDate: '3 Oktober 2020',
+  city: 'Bandung, Jawa Barat',
+  founders: ['Agung Nugroho, S.Sn.', 'Banny Agam Mulyono, S.Sn.'],
+  youtubeVideoUrl: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
+};
+
+export const NAV_ITEMS: NavItem[] = [
+  {
+    num: '01',
+    label: 'Home',
+    href: '#home',
+    description: 'Pintu masuk dunia Crocki',
+    icon: 'home',
+  },
+  {
+    num: '02',
+    label: 'Explore Crocki',
+    href: '#tentang-kami',
+    description: 'Karakter, cerita, dan petualangan',
+    icon: 'compass',
+  },
+  {
+    num: '03',
+    label: 'Crocki Playground',
+    href: '#ketangkasan',
+    description: 'Permainan dan aktivitas edukatif',
+    icon: 'footprints',
+  },
+  {
+    num: '04',
+    label: 'Crocki Creative',
+    href: '#kreativitas',
+    description: 'Dunia seni dan kreativitas',
+    icon: 'palette',
+  },
+  {
+    num: '05',
+    label: 'Crocki Learning',
+    href: '#kertas-kreatif',
+    description: 'Artikel dan sumber belajar',
+    icon: 'book-open',
+  },
+  {
+    num: '06',
+    label: 'Crocki Experience',
+    href: '#rekam-jejak',
+    description: 'Kegiatan nyata dan dokumentasi',
+    icon: 'award',
+  },
+  {
+    num: '07',
+    label: 'Crocki Community',
+    href: '#komunitas',
+    description: 'Sekolah, guru, dan orang tua',
+    icon: 'users',
+  },
+  {
+    num: '08',
+    label: 'Crocki Store',
+    href: '#store',
+    description: 'Produk dan perlengkapan edukasi',
+    icon: 'shopping-bag',
+  },
+];
+
+export const RIVER_STOPS: RiverStop[] = [
+  {
+    id: 'tentang-kami',
+    posLabel: 'Pos 0',
+    badge: 'Tentang Kami',
+    title: 'Tentang CROCKI INDONESIA',
+    description:
+      'CROCKI INDONESIA berdiri di Bandung, Jawa Barat pada 3 Oktober 2020, didirikan oleh Agung Nugroho, S.Sn. dan Banny Agam Mulyono, S.Sn. Berawal dari masa awal pandemi Covid-19 untuk memicu kreativitas anak saat pembelajaran daring (online), Crocki Indonesia menghadirkan kertas lipat berkonsep dan bertema sesuai kurikulum sekolah yang dilengkapi dengan tutorial di YouTube.',
+    desktopImageSide: 'right',
+    image: '/assets/images/tentang-crocki.webp',
+    imageAlt: 'Awal berdiri Crocki Indonesia di Bandung dengan media kertas lipat dan tutorial kreatif',
+    accentColor: 'earthy',
+    meta: ['Bandung, Jawa Barat', 'Berdiri 3 Oktober 2020', 'Tutorial YouTube'],
+  },
+  {
+    id: 'kertas-kreatif',
+    posLabel: 'Pos 1',
+    badge: 'Crocki Learning',
+    title: '1. Kertas Kreatif',
+    description:
+      'Program unggulan berupa media kertas lipat berkonsep dan bertema sesuai kurikulum sekolah untuk melatih motorik halus serta daya imajinasi anak, lengkap dengan panduan video tutorial.',
+    desktopImageSide: 'left',
+    image: '/assets/images/kegiatan-kertas-kreatif.webp',
+    imageAlt: 'Kegiatan Kertas Kreatif anak melipat pola bertema safari bersama guru',
+    accentColor: 'jungle',
+    meta: ['Sesuai Kurikulum Sekolah', 'Motorik Halus', 'Video Tutorial'],
+  },
+  {
+    id: 'kreativitas',
+    posLabel: 'Pos 2',
+    badge: 'Crocki Creative',
+    title: '2. Kreativitas',
+    description:
+      'Sesi eksplorasi seni dan kerajinan tangan interaktif yang mendorong anak-anak untuk berani berekspresi, berkarya, dan menciptakan ide-ide baru secara menyenangkan.',
+    desktopImageSide: 'right',
+    image: '/assets/images/kegiatan-kreativitas.webp',
+    imageAlt: 'Anak-anak bereksplorasi seni lukis dan kerajinan tangan bersama Crocki Indonesia',
+    accentColor: 'golden',
+    meta: ['Eksplorasi Seni', 'Kerajinan Tangan', 'Ekspresi Bebas'],
+  },
+  {
+    id: 'ketangkasan',
+    posLabel: 'Pos 3',
+    badge: 'Crocki Playground',
+    title: '3. Ketangkasan',
+    description:
+      'Aktivitas fisik dan permainan luar ruang (outbound/ketangkasan) yang seru untuk melatih keberanian, kerja sama tim, keseimbangan, dan semangat berpetualang anak.',
+    desktopImageSide: 'left',
+    image: '/assets/images/kegiatan-ketangkasan.webp',
+    imageAlt: 'Kegiatan Ketangkasan dan permainan outbound anak di alam terbuka',
+    accentColor: 'amber',
+    meta: ['Permainan Luar Ruang', 'Kerja Sama Tim', 'Keseimbangan'],
+  },
+  {
+    id: 'mural',
+    posLabel: 'Pos 4',
+    badge: 'Crocki Experience',
+    title: '4. Mural',
+    description:
+      'Kegiatan melukis bersama di media dinding/ruang besar untuk memperindah lingkungan sekolah sekaligus melatih kolaborasi visual dan ekspresi seni anak secara bebas.',
+    desktopImageSide: 'right',
+    image: '/assets/images/kegiatan-mural.webp',
+    imageAlt: 'Kegiatan melukis mural bertema safari secara kolaboratif di dinding sekolah',
+    accentColor: 'crimson',
+    meta: ['Melukis Dinding Sekolah', 'Kolaborasi Visual', 'Seni Ruang Besar'],
+  },
+];
+
+export const PARTNER_HIGHLIGHTS: PartnerHighlight[] = [
+  {
+    name: 'IGRA NASIONAL',
+    scale: 'Skala Nasional',
+    scopeType: 'nasional',
+    details: 'Kolaborasi edukasi kreativitas anak bersama Ikatan Guru Raudhatul Athfal tingkat Nasional.',
+  },
+  {
+    name: 'IGTKI PGRI PROVINSI JAWA TIMUR',
+    scale: 'Skala Provinsi',
+    scopeType: 'provinsi',
+    details: 'Kemitraan kegiatan kreativitas bersama Ikatan Guru Taman Kanak-Kanak Indonesia PGRI Provinsi Jawa Timur.',
+  },
+  {
+    name: 'HIMPAUDI PROVINSI JAWA BARAT',
+    scale: 'Skala Provinsi',
+    scopeType: 'provinsi',
+    details: 'Sinergi pengembangan kreativitas pendidik dan anak usia dini bersama HIMPAUDI Provinsi Jawa Barat.',
+  },
+  {
+    name: 'IGRA KABUPATEN BANDUNG',
+    scale: '10 Kecamatan',
+    scopeType: 'kabupaten',
+    details: 'Pelaksanaan program kreativitas di sepuluh wilayah kecamatan Kabupaten Bandung.',
+    areas: [
+      'Cileunyi',
+      'Rancaekek',
+      'Nagreg',
+      'Cicalengka',
+      'Bojongsoang',
+      'Ciparay',
+      'Cikancung',
+      'Majalaya',
+      'Baleendah',
+      'Kertasari',
+    ],
+  },
+  {
+    name: 'LPPTKA BKPRMI KABUPATEN BANDUNG',
+    scale: '5 Korwil',
+    scopeType: 'kabupaten',
+    details: 'Kegiatan bersama lima Koordinator Wilayah LPPTKA BKPRMI Kabupaten Bandung.',
+    areas: ['Majalaya', 'Ciparay', 'Cicalengka', 'Soreang', 'Pangalengan'],
+  },
+];
+
+export const ADDITIONAL_PARTNERS = {
+  organizations: [
+    'IGTKI PGRI Kab. Bandung (3 Kecamatan)',
+    'IGRA Kota Cimahi',
+    'IGRA Kota Sukabumi',
+    'HIMPAUDI Kota Bandung',
+    'HIMPAUDI Kab. Bandung (4 Kecamatan)',
+  ],
+  schools: [
+    "SMP Ar Rafi' Drajat",
+    "SD Ar Rafi'",
+    'MI Fizhyan Al Falah',
+    'SD Darul Ilmi Bandung',
+  ],
+};
+

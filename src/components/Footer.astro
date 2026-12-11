@@ -1,0 +1,75 @@
+---
+import { BRAND, NAV_ITEMS } from '../data/crockiData';
+---
+
+<footer id="kontak-footer" class="bg-forest-green text-cream-bg pt-16 pb-10">
+  <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/15">
+      <!-- Brand Summary -->
+      <div class="md:col-span-5">
+        <a href="#home" class="inline-flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-jungle-green text-white">
+            <i data-lucide="leaf" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span class="font-heading font-bold text-2xl text-white tracking-tight">
+            CROCKI INDONESIA
+          </span>
+        </a>
+        <p class="font-accent text-2xl text-golden-yellow mt-2">
+          &ldquo;{BRAND.slogan}&rdquo;
+        </p>
+        <p class="mt-3 text-sm text-cream-bg/90 leading-relaxed max-w-[46ch]">
+          {BRAND.subBrand} yang berdiri di {BRAND.city} pada {BRAND.foundedDate} oleh {BRAND.founders[0]} dan{' '}
+          {BRAND.founders[1]}.
+        </p>
+      </div>
+
+      <!-- 8 Menu Links -->
+      <div class="md:col-span-4">
+        <h3 class="font-heading font-bold text-base text-golden-yellow mb-3.5">
+          Navigasi Crocki
+        </h3>
+        <ul class="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
+          {
+            NAV_ITEMS.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="text-cream-bg/90 hover:text-golden-yellow transition-colors inline-block whitespace-nowrap"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Location & Programs -->
+      <div class="md:col-span-3">
+        <h3 class="font-heading font-bold text-base text-golden-yellow mb-3.5">
+          Informasi &amp; Lokasi
+        </h3>
+        <ul class="space-y-2.5 text-sm text-cream-bg/90">
+          <li class="flex items-start gap-2.5">
+            <i data-lucide="map-pin" class="w-4 h-4 text-golden-yellow shrink-0 mt-0.5" aria-hidden="true"></i>
+            <span>{BRAND.city}</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <i data-lucide="calendar" class="w-4 h-4 text-golden-yellow shrink-0 mt-0.5" aria-hidden="true"></i>
+            <span>Berdiri sejak {BRAND.foundedDate}</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <i data-lucide="youtube" class="w-4 h-4 text-golden-yellow shrink-0 mt-0.5" aria-hidden="true"></i>
+            <span>Tutorial Kertas Kreatif YouTube</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream-bg/85">
+      <p>&copy; {new Date().getFullYear()} CROCKI INDONESIA, {BRAND.subBrand}.</p>
+      <p>Tema Warm Safari &amp; Jungle Adventure</p>
+    </div>
+  </div>
+</footer>

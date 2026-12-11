@@ -1,0 +1,119 @@
+---
+import { NAV_ITEMS } from '../data/crockiData';
+---
+
+<header class="fixed top-3 md:top-4 inset-x-0 z-50 px-3 sm:px-5 pointer-events-none">
+  <nav
+    id="nav-pill"
+    aria-label="Navigasi Utama Crocki Indonesia"
+    class="nav-pill pointer-events-auto mx-auto max-w-[1220px] rounded-full px-3.5 sm:px-5 py-2 flex items-center justify-between gap-2"
+  >
+    <!-- Brand Mark (Left) -->
+    <a
+      href="#home"
+      class="flex items-center gap-2 shrink-0 pr-1.5 group"
+      aria-label="Beranda Crocki Indonesia"
+    >
+      <span
+        class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-jungle-green/15 text-jungle-green group-hover:bg-jungle-green group-hover:text-white transition-colors"
+      >
+        <i data-lucide="leaf" class="w-4 h-4" aria-hidden="true"></i>
+      </span>
+      <span class="font-heading font-bold text-lg tracking-tight text-forest-green">
+        Crocki
+      </span>
+    </a>
+
+    <!-- Desktop 8 Main Navigation Items (Single Row on lg+) -->
+    <ul class="hidden lg:flex items-center justify-center gap-0.5 xl:gap-1 min-w-0">
+      {
+        NAV_ITEMS.map((item, idx) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={[
+                'desktop-nav-link inline-flex items-center rounded-full px-2.5 xl:px-3 py-1.5 text-[12.5px] xl:text-[13.5px] leading-none whitespace-nowrap',
+                idx === 0 && 'is-active',
+              ]}
+              title={item.description}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <!-- Mobile Hamburger Button (< lg) -->
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      class="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] px-2.5 rounded-full bg-jungle-green/10 text-forest-green hover:bg-jungle-green hover:text-white transition-colors"
+      aria-label="Buka menu navigasi"
+      aria-expanded="false"
+      aria-controls="mobile-drawer-panel"
+    >
+      <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+    </button>
+  </nav>
+</header>
+
+<!-- Mobile Drawer Navigation (GPU transform + opacity, 44px+ touch targets) -->
+<div
+  id="mobile-drawer-backdrop"
+  class="mobile-drawer-backdrop fixed inset-0 z-50 bg-text-dark/45 backdrop-blur-[2px] lg:hidden px-3 pt-20 pb-6 overflow-y-auto"
+  aria-hidden="true"
+>
+  <div
+    id="mobile-drawer-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menu Navigasi Crocki Indonesia"
+    class="mobile-drawer-panel mx-auto max-w-md rounded-3xl p-4"
+  >
+    <div class="flex items-center justify-between pb-3 mb-2 border-b border-safari-khaki/25">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-jungle-green text-white">
+          <i data-lucide="compass" class="w-4 h-4" aria-hidden="true"></i>
+        </span>
+        <div>
+          <p class="font-heading font-bold text-base text-forest-green leading-tight">
+            Crocki Indonesia
+          </p>
+          <p class="text-xs text-text-muted">8 Menu Petualangan</p>
+        </div>
+      </div>
+      <button
+        id="mobile-menu-close"
+        type="button"
+        class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-cream-bg text-text-dark hover:bg-safari-khaki/25 transition-colors"
+        aria-label="Tutup menu navigasi"
+      >
+        <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <ul class="space-y-1">
+      {
+        NAV_ITEMS.map((item) => (
+          <li>
+              <a
+                href={item.href}
+                class="mobile-nav-link flex items-center gap-3 min-h-[48px] px-3 py-2 rounded-2xl hover:bg-cream-bg active:bg-jungle-green/10 transition-colors whitespace-nowrap"
+                title={item.description}
+              >
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-jungle-green/12 text-jungle-green shrink-0">
+                  <i data-lucide={item.icon} class="w-4 h-4" aria-hidden="true"></i>
+                </span>
+                <span class="font-heading font-semibold text-sm text-text-dark flex-1">
+                  {item.label}
+                </span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-safari-khaki shrink-0" aria-hidden="true"></i>
+              </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+

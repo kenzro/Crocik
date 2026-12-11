@@ -1,0 +1,97 @@
+---
+import { BRAND } from '../data/crockiData';
+---
+
+<section
+  id="home"
+  class="hero-section relative flex flex-col justify-between overflow-hidden pt-20 pb-8 md:pt-24 md:pb-10"
+  aria-label="Beranda Crocki Indonesia"
+>
+  <!-- Responsive Art-Directed Background Illustration (<picture> Desktop vs Mobile WebP) -->
+  <picture class="absolute inset-0 w-full h-full pointer-events-none select-none z-0">
+    <source
+      media="(max-width: 767px)"
+      srcset="/assets/images/hero-bg-mobile.webp"
+      type="image/webp"
+      width="800"
+      height="1200"
+    />
+    <img
+      src="/assets/images/hero-bg-desktop.webp"
+      alt="Pemandangan perkemahan Crocki Indonesia bersama karakter penjelajah safari Jerapah, Singa, Kuda Nil, Buaya Crocki, dan Zebra"
+      width="1920"
+      height="1080"
+      fetchpriority="high"
+      decoding="sync"
+      class="w-full h-full object-cover object-bottom md:object-center"
+    />
+  </picture>
+
+  <!-- Subtle airy halo behind upper-center text so copy stays crisp without hiding sky/characters -->
+  <div class="hero-sky-glow absolute inset-0 pointer-events-none z-[1]" aria-hidden="true"></div>
+
+  <!-- Central Focus Content (Fitted cleanly above the fold on 1280x800 and mobile sky area) -->
+  <div class="relative z-10 mx-auto w-full max-w-3xl px-5 sm:px-6 text-center flex flex-col items-center mt-1 md:mt-2">
+    <!-- Linked Announcement Badge (legal under Gate 54: links to real Track Record section) -->
+    <a
+      href="#rekam-jejak"
+      class="hero-badge inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold text-earthy-brown mb-2.5 md:mb-3"
+    >
+      <i data-lucide="tent" class="w-4 h-4 text-rusty-crimson shrink-0" aria-hidden="true"></i>
+      <span>Petualangan Edukasi Anak</span>
+    </a>
+
+    <!-- Main Logo CROCKI INDONESIA -->
+    <h1 class="flex flex-col items-center">
+      <img
+        src="/assets/images/logo-crocki.webp"
+        alt="CROCKI INDONESIA"
+        width="500"
+        height="250"
+        fetchpriority="high"
+        decoding="sync"
+        class="w-[230px] sm:w-[290px] md:w-[340px] lg:w-[370px] h-auto hero-logo-shadow"
+      />
+      <span
+        class="mt-0.5 font-heading font-semibold text-base sm:text-lg md:text-xl tracking-[0.28em] text-earthy-brown pl-[0.28em] hero-slogan"
+      >
+        INDONESIA
+      </span>
+    </h1>
+
+    <!-- Sub-brand in Caveat Accent Script -->
+    <p class="hero-subbrand text-3xl sm:text-4xl md:text-[2.65rem] font-bold leading-tight mt-0.5">
+      {BRAND.subBrand}
+    </p>
+
+    <!-- Slogan Utama -->
+    <p
+      class="hero-slogan mt-2 max-w-[46ch] text-base sm:text-lg md:text-[1.15rem] font-semibold text-text-dark leading-relaxed"
+    >
+      &ldquo;{BRAND.slogan}&rdquo;
+    </p>
+
+    <!-- Dual CTA Buttons (Vertical full-width on mobile, horizontal pill pair on tablet/desktop) -->
+    <div class="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-xs sm:max-w-none">
+      <a
+        href="#tentang-kami"
+        class="btn-primary-safari inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[48px] px-7 py-3 rounded-full font-heading font-semibold text-base"
+      >
+        <span>Mulai Petualangan</span>
+        <i data-lucide="arrow-right" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+      </a>
+
+      <a
+        href={BRAND.youtubeVideoUrl}
+        data-glightbox="title: Mengenal Crocki Indonesia; description: Bermain, belajar, berekspresi dan berpetualang bersama program kreatif Crocki Indonesia."
+        class="glightbox-video btn-secondary-safari inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-full font-heading font-semibold text-base"
+      >
+        <i data-lucide="play-circle" class="w-5 h-5 text-rusty-crimson shrink-0" aria-hidden="true"></i>
+        <span>Tonton Video</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Spacer preserving clear view of camping scene, river, log bridge, and 5 safari characters -->
+  <div class="h-16 sm:h-20 md:h-24" aria-hidden="true"></div>
+</section>

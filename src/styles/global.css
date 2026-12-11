@@ -1,0 +1,398 @@
+/* Hallmark · v2.0.0 · shape: River Narrative · theme: Warm Safari (custom from panduan.md) · genre: playful · hero: Poster · nav: floating-pill · footer: warm-forest-mast · job: explore · copy: verbatim */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, cut inert eyebrows, blur chrome, and non-interactive card hover lift to let the Warm Safari art and river narrative carry the page */
+/* Hallmark · dismissed 28a · RiverJourney sits below the full-viewport Hero whose LCP picture and logo-crocki use fetchpriority high */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Brand Palette (panduan.md Section 2) */
+  --color-jungle-green: #659E1D;
+  --color-cta-green: #487512;
+  --color-golden-yellow: #F2B629;
+  --color-safari-khaki: #C09E6B;
+  --color-forest-green: #3B591B;
+  --color-forest-deep: #2A4312;
+
+  /* Accent Colors */
+  --color-rusty-crimson: #8F261C;
+  --color-warm-amber: #D47B24;
+  --color-earthy-brown: #6E4523;
+  --color-river-blue: #5BA4CF;
+  --color-sky-fallback: #7AC4EF;
+
+  /* Neutral Surfaces & Ink (tinted warmly toward Safari cream) */
+  --color-cream-bg: #F7F4ED;
+  --color-paper: #FDFCF8;
+  --color-surface-light: #FCFBF7;
+  --color-text-dark: #1E1E1E;
+  --color-text-muted: #555D64;
+  --color-on-dark: #FCFBF7;
+
+  /* Translucent Surface Tokens */
+  --surface-hero-badge: rgba(252, 251, 247, 0.94);
+  --surface-secondary-btn: rgba(252, 251, 247, 0.97);
+  --surface-backdrop: rgba(30, 30, 30, 0.52);
+  --border-khaki-soft: rgba(192, 158, 107, 0.36);
+  --border-khaki-strong: rgba(192, 158, 107, 0.65);
+  --hover-jungle-tint: rgba(101, 158, 29, 0.12);
+  --active-jungle-tint: rgba(101, 158, 29, 0.17);
+  --river-track-fade: rgba(91, 164, 207, 0.22);
+  --river-track-mid: rgba(91, 164, 207, 0.72);
+  --sky-halo-inner: rgba(252, 251, 247, 0.66);
+  --sky-halo-mid: rgba(252, 251, 247, 0.32);
+  --sky-halo-outer: rgba(252, 251, 247, 0);
+  --text-halo: rgba(252, 251, 247, 0.96);
+
+  /* Typography */
+  --font-heading: 'Fredoka', 'Baloo 2', system-ui, sans-serif;
+  --font-body: 'Nunito', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-accent: 'Caveat', 'Pacifico', cursive;
+
+  /* Spacing Scale */
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Elevation & Drop Shadows */
+  --shadow-logo: drop-shadow(0 6px 14px rgba(59, 89, 27, 0.22));
+  --shadow-pill: 0 8px 20px -4px rgba(59, 89, 27, 0.16), 0 2px 6px rgba(30, 30, 30, 0.08);
+  --shadow-pill-scrolled: 0 12px 24px -4px rgba(59, 89, 27, 0.22), 0 3px 8px rgba(30, 30, 30, 0.09);
+  --shadow-card: 0 8px 18px -6px rgba(110, 69, 35, 0.14), 0 2px 6px rgba(110, 69, 35, 0.05);
+  --shadow-card-hover: 0 12px 22px -6px rgba(110, 69, 35, 0.2), 0 4px 10px rgba(101, 158, 29, 0.12);
+  --shadow-cta: 0 8px 18px -4px rgba(59, 89, 27, 0.36);
+  --shadow-cta-hover: 0 12px 20px -4px rgba(59, 89, 27, 0.44);
+  --shadow-node: 0 0 0 6px var(--color-cream-bg), 0 6px 14px -4px rgba(60, 128, 168, 0.34);
+
+  /* Motion */
+  --ease-safari: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 300ms;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    background-color: var(--color-cream-bg);
+    color: var(--color-text-dark);
+    font-family: var(--font-body);
+    scrollbar-color: var(--color-safari-khaki) var(--color-cream-bg);
+    caret-color: var(--color-cta-green);
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--color-cream-bg);
+    color: var(--color-text-dark);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-golden-yellow);
+    color: var(--color-text-dark);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid var(--color-golden-yellow);
+    outline-offset: 3px;
+    border-radius: 10px;
+    transition: none;
+  }
+
+  button:disabled,
+  [aria-disabled='true'] {
+    opacity: 0.52;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+/* ==========================================================================
+   Floating Pill Navbar (Crisp Solid Warm Paper Surface)
+   ========================================================================== */
+.nav-pill {
+  background-color: var(--color-paper);
+  box-shadow: var(--shadow-pill);
+  border: 1px solid var(--border-khaki-soft);
+  transition: box-shadow var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+
+.nav-pill.is-scrolled {
+  border-color: var(--border-khaki-strong);
+  box-shadow: var(--shadow-pill-scrolled);
+}
+
+.desktop-nav-link {
+  color: var(--color-text-dark);
+  white-space: nowrap;
+  transition: color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.desktop-nav-link:hover {
+  color: var(--color-forest-green);
+  background-color: var(--hover-jungle-tint);
+}
+
+.desktop-nav-link.is-active {
+  color: var(--color-forest-green);
+  background-color: var(--active-jungle-tint);
+  font-weight: 700;
+}
+
+/* Mobile Drawer (GPU-only transform + opacity) */
+.mobile-drawer-backdrop {
+  background-color: var(--surface-backdrop);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-safari);
+}
+
+.mobile-drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-drawer-panel {
+  background-color: var(--color-paper);
+  box-shadow: var(--shadow-pill-scrolled);
+  opacity: 0;
+  transform: translateY(-10px) scale(0.98);
+  pointer-events: none;
+  transition: transform var(--duration-base) var(--ease-safari), opacity var(--duration-base) var(--ease-safari);
+}
+
+.mobile-drawer-panel.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* ==========================================================================
+   Hero Section (Full Poster Canvas, 1280x800 Above-the-Fold Discipline)
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  min-height: 100svh;
+  background-color: var(--color-sky-fallback);
+}
+
+.hero-sky-glow {
+  background: radial-gradient(
+    ellipse 64% 46% at 50% 34%,
+    var(--sky-halo-inner) 0%,
+    var(--sky-halo-mid) 56%,
+    var(--sky-halo-outer) 100%
+  );
+}
+
+.hero-logo-shadow {
+  filter: var(--shadow-logo);
+}
+
+.hero-badge {
+  background-color: var(--surface-hero-badge);
+  border: 1px solid var(--border-khaki-soft);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.hero-badge:hover {
+  border-color: var(--color-cta-green);
+  background-color: var(--color-paper);
+}
+
+.hero-subbrand {
+  font-family: var(--font-accent);
+  color: var(--color-rusty-crimson);
+  text-shadow: 0 2px 12px var(--text-halo), 0 1px 2px var(--text-halo);
+}
+
+.hero-slogan {
+  text-shadow: 0 1px 10px var(--text-halo), 0 0 18px var(--text-halo);
+}
+
+.btn-primary-safari {
+  background-color: var(--color-cta-green);
+  color: var(--color-on-dark);
+  box-shadow: var(--shadow-cta);
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) ease,
+    transform var(--duration-fast) var(--ease-safari),
+    box-shadow var(--duration-fast) ease;
+}
+
+.btn-primary-safari:hover {
+  background-color: var(--color-forest-green);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-cta-hover);
+}
+
+.btn-primary-safari:active {
+  transform: translateY(0);
+}
+
+.btn-secondary-safari {
+  background-color: var(--surface-secondary-btn);
+  color: var(--color-text-dark);
+  border: 1.5px solid var(--border-khaki-strong);
+  box-shadow: var(--shadow-card);
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    transform var(--duration-fast) var(--ease-safari);
+}
+
+.btn-secondary-safari:hover {
+  background-color: var(--color-paper);
+  border-color: var(--color-cta-green);
+  color: var(--color-forest-green);
+  transform: translateY(-2px);
+}
+
+.btn-secondary-safari:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Section 2: Aliran Sungai (Desktop Center Spine + Mobile Left Track)
+   ========================================================================== */
+.river-spine-desktop {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 84px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.river-spine-mobile {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--space-4);
+  width: 10px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    var(--river-track-fade) 0%,
+    var(--river-track-mid) 8%,
+    var(--river-track-mid) 92%,
+    var(--river-track-fade) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.river-node {
+  background-color: var(--color-paper);
+  border: 4px solid var(--color-river-blue);
+  color: var(--color-earthy-brown);
+  box-shadow: var(--shadow-node);
+}
+
+.safari-card {
+  background-color: var(--color-paper);
+  border: 1.5px solid var(--border-khaki-soft);
+  box-shadow: var(--shadow-card);
+}
+
+.safari-photo-frame {
+  background-color: var(--color-paper);
+  border: 2px solid var(--border-khaki-soft);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition:
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+}
+
+.safari-photo-frame:hover {
+  border-color: var(--color-jungle-green);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* ==========================================================================
+   Section 3: Track Record Cards & Modals
+   ========================================================================== */
+.partner-card {
+  background-color: var(--color-paper);
+  border: 1.5px solid var(--border-khaki-soft);
+  box-shadow: var(--shadow-card);
+}
+
+.partner-summary-card {
+  background: linear-gradient(145deg, var(--color-forest-green) 0%, var(--color-forest-deep) 100%);
+  color: var(--color-on-dark);
+  border: 1.5px solid var(--color-golden-yellow);
+  box-shadow: var(--shadow-card);
+}
+
+.modal-backdrop {
+  background-color: var(--surface-backdrop);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-safari);
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-dialog {
+  background-color: var(--color-paper);
+  box-shadow: var(--shadow-pill-scrolled);
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  transition:
+    opacity var(--duration-base) var(--ease-safari),
+    transform var(--duration-base) var(--ease-safari);
+}
+
+.modal-backdrop.is-open .modal-dialog {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ==========================================================================
+   Reduced Motion Safeguard
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
