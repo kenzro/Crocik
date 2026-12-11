@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { BRAND } from '../data/crockiData';
+---
+
+<BaseLayout
+  title="Crocki Store: Coming Soon | CROCKI INDONESIA"
+  description="Halaman Crocki Store sedang disiapkan. Nantikan paket Kertas Kreatif dan perlengkapan edukasi anak dari Crocki Indonesia."
+>
+  <Navbar />
+
+  <main class="min-h-[82svh] bg-cream-bg pt-28 pb-20 md:pt-36 md:pb-28 flex items-center">
+    <div class="mx-auto w-full max-w-[920px] px-4 sm:px-6 lg:px-8">
+      <section
+        class="safari-card rounded-3xl p-8 sm:p-12 md:p-14 text-center flex flex-col items-center"
+        aria-label="Crocki Store Coming Soon"
+      >
+        <img
+          src="/assets/images/logo-crocki.webp"
+          alt="Crocki"
+          width="500"
+          height="250"
+          fetchpriority="high"
+          decoding="sync"
+          class="w-[180px] sm:w-[220px] h-auto mb-5"
+        />
+
+        <span
+          role="status"
+          class="inline-flex items-center gap-2 rounded-full bg-golden-yellow/30 border border-golden-yellow px-4 py-1.5 text-sm font-bold text-earthy-brown mb-5"
+        >
+          <i data-lucide="clock" class="w-4 h-4 text-warm-amber shrink-0" aria-hidden="true"></i>
+          <span>Coming Soon</span>
+        </span>
+
+        <h1 class="font-heading font-bold text-3xl sm:text-5xl text-forest-green leading-tight">
+          Crocki Store Segera Hadir
+        </h1>
+
+        <p class="mt-4 max-w-[54ch] text-base sm:text-lg text-text-muted leading-relaxed">
+          Kami sedang menyiapkan katalog resmi produk dan perlengkapan edukasi kreativitas anak dari{' '}
+          <strong class="text-earthy-brown">{BRAND.name}</strong> agar mudah dipesan oleh sekolah, guru,
+          dan orang tua di seluruh Indonesia.
+        </p>
+
+        <!-- Preview of Upcoming Store Categories (Clean hairline grid, no nested card-in-card) -->
+        <div class="mt-9 pt-8 border-t border-safari-khaki/30 grid grid-cols-1 sm:grid-cols-3 gap-6 w-full text-left">
+          <div>
+            <h2 class="font-heading font-bold text-lg text-earthy-brown">
+              Paket Kertas Kreatif
+            </h2>
+            <p class="mt-1.5 text-sm text-text-muted leading-relaxed">
+              Media kertas lipat berkonsep dan bertema sesuai kurikulum sekolah.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="font-heading font-bold text-lg text-earthy-brown">
+              Perlengkapan Seni
+            </h2>
+            <p class="mt-1.5 text-sm text-text-muted leading-relaxed">
+              Alat eksplorasi seni dan kerajinan tangan ramah anak untuk kelas maupun rumah.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="font-heading font-bold text-lg text-earthy-brown">
+              Panduan Tutorial
+            </h2>
+            <p class="mt-1.5 text-sm text-text-muted leading-relaxed">
+              Dilengkapi tautan video tutorial YouTube untuk mendampingi proses belajar anak.
+            </p>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-xs sm:max-w-none">
+          <a
+            href="/"
+            class="btn-primary-safari inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[48px] px-7 py-3 rounded-full font-heading font-semibold text-base"
+          >
+            <i data-lucide="arrow-left" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Kembali ke Beranda</span>
+          </a>
+
+          <a
+            href="/#kegiatan-crocki"
+            class="btn-secondary-safari inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[48px] px-7 py-3 rounded-full font-heading font-semibold text-base"
+          >
+            <span>Lihat Kegiatan Crocki</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>

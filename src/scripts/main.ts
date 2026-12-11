@@ -4,6 +4,7 @@ import GLightbox from 'glightbox';
 import {
   createIcons,
   ArrowDown,
+  ArrowLeft,
   ArrowRight,
   Award,
   BookOpen,
@@ -11,6 +12,7 @@ import {
   Calendar,
   CheckCircle2,
   ChevronRight,
+  Clock,
   Compass,
   Footprints,
   Globe2,
@@ -37,6 +39,7 @@ import {
 createIcons({
   icons: {
     ArrowDown,
+    ArrowLeft,
     ArrowRight,
     Award,
     BookOpen,
@@ -44,6 +47,7 @@ createIcons({
     Calendar,
     CheckCircle2,
     ChevronRight,
+    Clock,
     Compass,
     Footprints,
     Globe2,
@@ -114,19 +118,29 @@ mobileNavLinks.forEach((link) => link.addEventListener('click', closeMobileDrawe
 window.addEventListener('scroll', updateNavbarState, { passive: true });
 updateNavbarState();
 
-// Active navigation link sync on scroll
+// Active navigation link sync on scroll (homepage only)
 const trackedTargets = document.querySelectorAll<HTMLElement>(
-  '#home, #tentang-kami, #kertas-kreatif, #kreativitas, #ketangkasan, #rekam-jejak, #komunitas, #store'
+  '#home, #tentang-kami, #kegiatan-crocki, #kreativitas, #kertas-kreatif, #mural, #bermain-di-alam, #bermain-sama-hewan, #rekam-jejak, #komunitas'
 );
+
+const ACTIVITY_IDS = new Set([
+  'kegiatan-crocki',
+  'kreativitas',
+  'kertas-kreatif',
+  'mural',
+  'bermain-di-alam',
+  'bermain-sama-hewan',
+]);
 
 if ('IntersectionObserver' in window && trackedTargets.length > 0) {
   const navObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        const id = entry.target.getAttribute('id');
+        const id = entry.target.getAttribute('id') || '';
+        const mappedHref = ACTIVITY_IDS.has(id) ? '/#kegiatan-crocki' : `/#${id}`;
         desktopNavLinks.forEach((link) => {
-          link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
+          link.classList.toggle('is-active', link.getAttribute('href') === mappedHref);
         });
       });
     },

@@ -47,27 +47,35 @@ import { BRAND } from '../data/crockiData';
         data-gsap-card
       >
         <div>
+          <div class="mb-3">
+            <span
+              role="status"
+              class="inline-flex items-center gap-1.5 rounded-full bg-golden-yellow/30 border border-golden-yellow px-3.5 py-1 text-xs font-bold text-earthy-brown"
+            >
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-warm-amber shrink-0" aria-hidden="true"></i>
+              <span>Coming Soon</span>
+            </span>
+          </div>
           <h2 class="font-heading font-bold text-3xl sm:text-[2.25rem] text-earthy-brown leading-snug">
             Crocki Store: Produk &amp; Perlengkapan Edukasi
           </h2>
           <p class="mt-3.5 max-w-[58ch] text-base text-text-dark leading-relaxed">
-            Hadirkan pengalaman belajar yang seru di kelas maupun di rumah dengan media kertas lipat
-            berkonsep dan bertema sesuai kurikulum sekolah, lengkap dengan panduan video tutorial YouTube.
+            Katalog resmi paket Kertas Kreatif dan perlengkapan edukasi Crocki Indonesia sedang dalam tahap
+            persiapan agar segera bisa dipesan untuk sekolah maupun di rumah.
           </p>
         </div>
 
         <div class="mt-7 pt-5 border-t border-safari-khaki/25 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-2 text-sm font-semibold text-forest-green">
-            <i data-lucide="youtube" class="w-4 h-4 text-rusty-crimson shrink-0" aria-hidden="true"></i>
-            <span>Dilengkapi Video Tutorial</span>
+            <i data-lucide="shopping-bag" class="w-4 h-4 text-warm-amber shrink-0" aria-hidden="true"></i>
+            <span>Segera hadir untuk sekolah &amp; keluarga</span>
           </div>
           <a
-            href={BRAND.youtubeVideoUrl}
-            data-glightbox="title: Tutorial Kertas Kreatif Crocki Indonesia; description: Panduan melipat kertas kreatif bertema sesuai kurikulum sekolah."
-            class="glightbox-video inline-flex items-center gap-1.5 font-heading font-semibold text-sm text-forest-green hover:text-jungle-green transition-colors"
+            href="/store"
+            class="inline-flex items-center gap-1.5 font-heading font-semibold text-sm text-forest-green hover:text-jungle-green transition-colors"
           >
-            <span>Lihat Contoh Tutorial</span>
-            <i data-lucide="play-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Lihat Halaman Store</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
           </a>
         </div>
       </article>
